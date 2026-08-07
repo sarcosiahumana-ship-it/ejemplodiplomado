@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcelas y Terrenos Urbanizados en La Caramuca, Barinas | Financiamiento Directo</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bs-body-font-family: 'Inter', sans-serif;
+            --font-heading: 'Outfit', sans-serif;
+            
+            /* Color Palette: White, Soft Sky Blue, Deep Navy */
+            --color-pastel-blue-light: #f0f7ff;
+            --color-pastel-blue-subtle: #e0f2fe;
+            --color-pastel-blue: #bae6fd;
+            --color-primary-blue: #0284c7;
+            --color-dark-blue: #0369a1;
+            --color-navy: #0f172a;
+            
+            --color-gray-50: #f8fafc;
+            --color-gray-100: #f1f5f9;
+            --color-gray-200: #e2e8f0;
+            --color-gray-600: #475569;
+            --color-gray-800: #1e293b;
+        }
+
+        body {
+            color: var(--color-gray-800);
+            background-color: #ffffff;
+            font-family: var(--bs-body-font-family);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        .bg-pastel-blue-light { background-color: var(--color-pastel-blue-light); }
+        .bg-pastel-blue-subtle { background-color: var(--color-pastel-blue-subtle); }
+        .bg-navy { background-color: var(--color-navy); }
+        .bg-gray-50 { background-color: var(--color-gray-50); }
+
+        .text-primary-blue { color: var(--color-primary-blue) !important; }
+        .text-dark-blue { color: var(--color-dark-blue) !important; }
+        
+        .btn-primary-blue {
+            background-color: var(--color-primary-blue);
+            color: #ffffff;
+            border: none;
+            font-weight: 600;
+            padding: 0.75rem 1.75rem;
+            border-radius: 50rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+        }
+        .btn-primary-blue:hover {
+            background-color: var(--color-dark-blue);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+        }
+
+        .btn-outline-custom {
+            border: 2px solid var(--color-primary-blue);
+            color: var(--color-primary-blue);
+            font-weight: 600;
+            padding: 0.75rem 1.75rem;
+            border-radius: 50rem;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-custom:hover {
+            background-color: var(--color-primary-blue);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section Styling */
+        .hero-section {
+            position: relative;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(3, 105, 161, 0.65) 100%), 
+                        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding: 8rem 0 5rem 0;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border-radius: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        /* Floating Contact Widgets */
+        .floating-container {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            position: relative;
+        }
+        .float-btn:hover {
+            transform: scale(1.12) translateY(-3px);
+            color: white;
+        }
+
+        .float-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        .float-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .float-tooltip {
+            position: absolute;
+            right: 70px;
+            background: #ffffff;
+            color: #0f172a;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateX(10px);
+        }
+        .float-btn:hover .float-tooltip {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Interactive Masterplan Grid */
+        .lot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 12px;
+            max-height: 480px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 1rem;
+            border: 2px dashed #cbd5e1;
+        }
+
+        .lot-card {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .lot-card.available {
+            border-color: #22c55e;
+            background-color: #f0fdf4;
+        }
+        .lot-card.available:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(34, 197, 94, 0.3);
+            border-color: #16a34a;
+        }
+
+        .lot-card.reserved {
+            border-color: #eab308;
+            background-color: #fefce8;
+            opacity: 0.85;
+        }
+
+        .lot-card.sold {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .lot-status-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+        .bg-status-available { background-color: #dcfce7; color: #15803d; }
+        .bg-status-reserved { background-color: #fef9c3; color: #a16207; }
+        .bg-status-sold { background-color: #fee2e2; color: #b91c1c; }
+
+        /* Feature Cards */
+        .feature-card {
+            border: none;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(2, 132, 199, 0.12);
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 1rem;
+            background: var(--color-pastel-blue-subtle);
+            color: var(--color-primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-range::-webkit-slider-thumb {
+            background: var(--color-primary-blue);
+        }
+        .form-range::-moz-range-thumb {
+            background: var(--color-primary-blue);
+        }
+
+        .badge-soft-blue {
+            background-color: var(--color-pastel-blue-subtle);
+            color: var(--color-dark-blue);
+            font-weight: 600;
+            padding: 0.5em 1em;
+            border-radius: 50rem;
+        }
+
+        .navbar-custom {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-custom py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <div class="rounded-circle bg-pastel-blue-subtle p-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
+                    <i class="fa-solid fa-compass-drafting text-primary-blue fs-5"></i>
+                </div>
+                <div>
+                    <span class="fw-bold fs-5 tracking-tight text-navy d-block leading-none">PROYECTO</span>
+                    <small class="text-muted fs-7 d-block" style="font-size: 0.72rem; letter-spacing: 0.8px;">MONTEVERDE • LA CARAMUCA BARINAS</small>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-menu navbar-nav mx-auto mb-2 mb-lg-0 fw-medium">
+                    <li class="nav-item"><a class="nav-link px-3" href="#ubicacion">La Caramuca</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#masterplan">Masterplan</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#proyectos">Modelos</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#financiamiento">Simulador</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#diaspora">Exterior</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="https://wa.me/584149722032?text=Hola,%20deseo%20agendar%20una%20visita%20guiada%20a%20los%20terrenos%20en%20Sector%20La%20Caramuca,%20Barinas" target="_blank" class="btn btn-primary-blue btn-sm px-4">
+                        <i class="fa-brands fa-whatsapp me-2"></i>Agendar Visita
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO SECTION -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-7">
+                    <span class="badge badge-soft-blue mb-3 text-uppercase tracking-wider">
+                        <i class="fa-solid fa-location-dot me-1"></i> Sector La Caramuca • Troncal 5 • Barinas
+                    </span>
+                    <h1 class="display-4 fw-extrabold text-white mb-4 leading-tight">
+                        Tu parcela propia en el <span class="text-info">Sector La Caramuca</span> con financiamiento directo.
+                    </h1>
+                    <p class="lead text-light mb-4 fs-5 opacity-90">
+                        Urbanismo privado exclusivo ubicado estratégicamente en <strong>La Caramuca (Barinas)</strong>. Lotes con pozo profundo de agua garantizado, red eléctrica, garita de control y proyectos de construcción listos.
+                    </p>
+                    
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <a href="#masterplan" class="btn btn-primary-blue btn-lg">
+                            <i class="fa-solid fa-map-location-dot me-2"></i>Ver Parcelas en La Caramuca
+                        </a>
+                        <a href="https://wa.me/584149722032?text=Hola,%20deseo%20informacion%20sobre%20los%20terrenos%20en%20La%20Caramuca,%20Estado%20Barinas." target="_blank" class="btn btn-outline-light btn-lg rounded-pill fw-semibold">
+                            <i class="fa-brands fa-whatsapp text-success me-2"></i>Consultar por WhatsApp
+                        </a>
+                    </div>
+
+                    <div class="pt-3 border-top border-white border-opacity-25 d-flex gap-4">
+                        <div>
+                            <div class="h4 mb-0 fw-bold text-white">Hasta 24 Meses</div>
+                            <small class="text-light opacity-75">Financiamiento Sin Intereses</small>
+                        </div>
+                        <div class="border-end border-white border-opacity-25"></div>
+                        <div>
+                            <div class="h4 mb-0 fw-bold text-white">100% Legal</div>
+                            <small class="text-light opacity-75">Tradición Registrada</small>
+                        </div>
+                        <div class="border-end border-white border-opacity-25"></div>
+                        <div>
+                            <div class="h4 mb-0 fw-bold text-white">Agua Propia</div>
+                            <small class="text-light opacity-75">Pozo Profundo Privado</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="glass-card p-4 text-dark">
+                        <div class="text-center mb-3">
+                            <h3 class="h4 text-navy fw-bold mb-1">Solicita Dossier La Caramuca</h3>
+                            <p class="text-muted small">Recibe planos, precios por m² y ficha técnica directo en WhatsApp.</p>
+                        </div>
+                        <form id="heroForm" onsubmit="handleFormSubmit(event, 'Hero Form')">
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold text-secondary">Nombre Completo</label>
+                                <input type="text" class="form-control form-control-lg fs-6" id="heroName" placeholder="Ej: Maria Gutierrez" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold text-secondary">Teléfono / WhatsApp</label>
+                                <input type="tel" class="form-control form-control-lg fs-6" id="heroPhone" placeholder="+58 412 000 0000" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold text-secondary">Residencia Actual</label>
+                                <select class="form-select form-select-lg fs-6" id="heroLocation" required>
+                                    <option value="" selected disabled>Selecciona tu ubicación</option>
+                                    <option value="Barinas">Ciudad de Barinas</option>
+                                    <option value="Sector La Caramuca">Sector La Caramuca / Cercanías</option>
+                                    <option value="Resto de Venezuela">Otra zona de Venezuela</option>
+                                    <option value="Extranjero">Resido en el Exterior</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary-blue w-100 py-3 mt-2">
+                                <i class="fa-solid fa-paper-plane me-2"></i>Recibir Información en WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: BARRA DE TRANSPARENCIA Y MÉTRICAS -->
+    <section class="bg-navy text-white py-4 border-bottom border-secondary border-opacity-25">
+        <div class="container">
+            <div class="row text-center gy-4">
+                <div class="col-6 col-md-3">
+                    <div class="d-flex align-items-center justify-content-center gap-3">
+                        <i class="fa-solid fa-file-contract fs-2 text-info"></i>
+                        <div class="text-start">
+                            <div class="fw-bold fs-6">Documentación Legal</div>
+                            <small class="text-light opacity-75">Propiedad Registrada</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="d-flex align-items-center justify-content-center gap-3">
+                        <i class="fa-solid fa-faucet-drip fs-2 text-info"></i>
+                        <div class="text-start">
+                            <div class="fw-bold fs-6">Pozo Profundo</div>
+                            <small class="text-light opacity-75">Agua Continua 24/7</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="d-flex align-items-center justify-content-center gap-3">
+                        <i class="fa-solid fa-road fs-2 text-info"></i>
+                        <div class="text-start">
+                            <div class="fw-bold fs-6">Frente a Troncal 5</div>
+                            <small class="text-light opacity-75">Acceso Vial Inmediato</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="d-flex align-items-center justify-content-center gap-3">
+                        <i class="fa-solid fa-calculator fs-2 text-info"></i>
+                        <div class="text-start">
+                            <div class="fw-bold fs-6">20% de Inicial</div>
+                            <small class="text-light opacity-75">Plazos hasta 24 Meses</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: UBICACIÓN EN SECTOR LA CARAMUCA -->
+    <section id="ubicacion" class="py-5 bg-pastel-blue-light">
+        <div class="container py-4">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-6">
+                    <span class="badge badge-soft-blue mb-2">Eje Estratégico Sur Barinas</span>
+                    <h2 class="display-6 fw-bold text-navy mb-3">Ubicación Privilegiada en La Caramuca</h2>
+                    <p class="text-muted mb-4">
+                        El sector <strong>La Caramuca</strong> se posiciona como una de las áreas de mayor proyección y crecimiento residencial en el Municipio Barinas, ofreciendo la serenidad de un entorno natural libre del bullicio urbano con rápido acceso a la arteria vial principal.
+                    </p>
+
+                    <div class="card border-0 shadow-sm rounded-4 mb-4">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-3 text-navy"><i class="fa-solid fa-route text-primary-blue me-2"></i> Conectividad desde La Caramuca:</h5>
+                            <ul class="list-unstyled mb-0 d-flex flex-column gap-3">
+                                <li class="d-flex align-items-center justify-content-between border-bottom pb-2">
+                                    <span><i class="fa-solid fa-road me-2 text-secondary"></i> Eje Vial Troncal 5 (Barinas - San Cristóbal)</span>
+                                    <span class="badge bg-primary-blue">Acceso Directo</span>
+                                </li>
+                                <li class="d-flex align-items-center justify-content-between border-bottom pb-2">
+                                    <span><i class="fa-solid fa-city me-2 text-secondary"></i> Alto Barinas / C.C. CIMA</span>
+                                    <span class="badge bg-primary-blue">A solo 10-12 min</span>
+                                </li>
+                                <li class="d-flex align-items-center justify-content-between">
+                                    <span><i class="fa-solid fa-plane-departure me-2 text-secondary"></i> Aeropuerto / Centro Comercial & Médico</span>
+                                    <span class="badge bg-primary-blue">A 15 min</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info border-0 rounded-4 d-flex align-items-center gap-3 p-3 bg-white shadow-sm">
+                        <i class="fa-solid fa-shield-halved text-primary-blue fs-2"></i>
+                        <div>
+                            <strong class="text-navy d-block">Estudio de Suelos y Elevación Favorable:</strong>
+                            <small class="text-muted">Los terrenos en La Caramuca cuentan con cota topográfica natural elevada que evita anegaciones y asegura cimentaciones firmes y duraderas.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="rounded-4 overflow-hidden shadow-lg border border-white border-4" style="height: 420px; position: relative;">
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=80" alt="Mapa La Caramuca Barinas" class="w-100 h-100 object-fit-cover">
+                        <div class="position-absolute top-50 start-50 translate-middle bg-white p-3 rounded-4 shadow-lg text-center" style="max-width: 290px;">
+                            <i class="fa-solid fa-location-dot text-danger fs-1 mb-2"></i>
+                            <h6 class="fw-bold mb-1 text-navy">Proyecto Monteverde - La Caramuca</h6>
+                            <p class="small text-muted mb-2">Estado Barinas, Venezuela • Troncal 5</p>
+                            <a href="https://maps.app.goo.gl/sZgrYMsePtWHhVMa6" target="_blank" class="btn btn-sm btn-primary-blue rounded-pill px-3">Abrir Ubicación en Google Maps</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: MASTERPLAN INTERACTIVO -->
+    <section id="masterplan" class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="text-center max-w-3xl mx-auto mb-5">
+                <span class="badge badge-soft-blue mb-2">Disponibilidad Actualizada</span>
+                <h2 class="display-6 fw-bold text-navy">Masterplan Interactivo - La Caramuca</h2>
+                <p class="text-muted">Haz clic en los lotes disponibles en color verde para ver sus características, metraje, plan de cuotas y apartado directo.</p>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="row justify-content-center mb-4">
+                <div class="col-md-10">
+                    <div class="bg-gray-50 p-3 rounded-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="fw-semibold text-navy small me-2"><i class="fa-solid fa-filter me-1"></i>Filtrar Metraje:</span>
+                            <button class="btn btn-sm btn-outline-primary active filter-btn" onclick="filterLots('all', this)">Todos</button>
+                            <button class="btn btn-sm btn-outline-primary filter-btn" onclick="filterLots('200', this)">200 m²</button>
+                            <button class="btn btn-sm btn-outline-primary filter-btn" onclick="filterLots('300', this)">300 m²</button>
+                            <button class="btn btn-sm btn-outline-primary filter-btn" onclick="filterLots('500', this)">500 m²+</button>
+                        </div>
+
+                        <div class="d-flex gap-3 small fw-semibold">
+                            <span class="d-flex align-items-center gap-1"><i class="fa-solid fa-circle text-success fs-7"></i> Disponible</span>
+                            <span class="d-flex align-items-center gap-1"><i class="fa-solid fa-circle text-warning fs-7"></i> Reservado</span>
+                            <span class="d-flex align-items-center gap-1"><i class="fa-solid fa-circle text-danger fs-7"></i> Vendido</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Grid -->
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <div class="lot-grid" id="lotContainer">
+                        <!-- Populated dynamic grid by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: PROYECTOS ARQUITECTÓNICOS -->
+    <section id="proyectos" class="py-5 bg-gray-50 border-top border-bottom">
+        <div class="container py-4">
+            <div class="text-center max-w-3xl mx-auto mb-5">
+                <span class="badge badge-soft-blue mb-2">Diseños Incluidos</span>
+                <h2 class="display-6 fw-bold text-navy">Modelos de Construcción Recomendados</h2>
+                <p class="text-muted">Proyectos arquitectónicos bioclimáticos adaptados al clima de Barinas, listos para tramitar permisos y construir.</p>
+            </div>
+
+            <div class="row gy-4">
+                <!-- Modelo 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card feature-card overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" class="card-img-top" style="height: 240px; object-fit: cover;" alt="Modelo Sabana">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-pastel-blue-subtle text-dark-blue fw-bold">Modelo Sabana</span>
+                                <span class="fw-bold text-navy fs-5">90 m²</span>
+                            </div>
+                            <h5 class="fw-bold text-navy mb-2">Vivienda Compacta Eficiente</h5>
+                            <p class="text-muted small mb-3">2 habitaciones, 2 baños, concepto abierto y porche techado con ventilación cruzada ideal para La Caramuca.</p>
+                            <ul class="list-unstyled small text-secondary mb-4">
+                                <li><i class="fa-solid fa-check text-success me-2"></i>Estructura modular de fácil ampliación</li>
+                                <li><i class="fa-solid fa-check text-success me-2"></i>Planos de arquitectura incluidos</li>
+                            </ul>
+                            <a href="https://wa.me/584149722032?text=Hola,%20deseo%20cotizar%20la%20construccion%20del%20Modelo%20Sabana%20en%20La%20Caramuca" target="_blank" class="btn btn-outline-custom w-100">Cotizar Construcción</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modelo 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card feature-card overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" class="card-img-top" style="height: 240px; object-fit: cover;" alt="Modelo Palma">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-pastel-blue-subtle text-dark-blue fw-bold">Modelo Palma</span>
+                                <span class="fw-bold text-navy fs-5">140 m²</span>
+                            </div>
+                            <h5 class="fw-bold text-navy mb-2">Residencia Familiar Confort</h5>
+                            <p class="text-muted small mb-3">3 habitaciones (principal con vestier), 3 baños, cocina integrada y terraza social posterior.</p>
+                            <ul class="list-unstyled small text-secondary mb-4">
+                                <li><i class="fa-solid fa-check text-success me-2"></i>Estacionamiento para 2 vehículos</li>
+                                <li><i class="fa-solid fa-check text-success me-2"></i>Prevención para tanque subterráneo</li>
+                            </ul>
+                            <a href="https://wa.me/584149722032?text=Hola,%20deseo%20cotizar%20la%20construccion%20del%20Modelo%20Palma%20en%20La%20Caramuca" target="_blank" class="btn btn-outline-custom w-100">Cotizar Construcción</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modelo 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card feature-card overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" class="card-img-top" style="height: 240px; object-fit: cover;" alt="Modelo Orinoco">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-pastel-blue-subtle text-dark-blue fw-bold">Modelo Orinoco</span>
+                                <span class="fw-bold text-navy fs-5">180 m²</span>
+                            </div>
+                            <h5 class="fw-bold text-navy mb-2">Quinta Premium Espaciosa</h5>
+                            <p class="text-muted small mb-3">4 habitaciones, área de estudio, amplios ventanales, patio apto para piscina y estacionamiento amplio.</p>
+                            <ul class="list-unstyled small text-secondary mb-4">
+                                <li><i class="fa-solid fa-check text-success me-2"></i>Ideal para lotes de esquina o 300m²+</li>
+                                <li><i class="fa-solid fa-check text-success me-2"></i>Aislamiento térmico de techos</li>
+                            </ul>
+                            <a href="https://wa.me/584149722032?text=Hola,%20deseo%20cotizar%20la%20construccion%20del%20Modelo%20Orinoco%20en%20La%20Caramuca" target="_blank" class="btn btn-outline-custom w-100">Cotizar Construcción</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: INFRAESTRUCTURA Y SERVICIOS -->
+    <section id="servicios" class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="text-center max-w-3xl mx-auto mb-5">
+                <span class="badge badge-soft-blue mb-2">Infraestructura Consolidada</span>
+                <h2 class="display-6 fw-bold text-navy">Servicios Urbanísticos en La Caramuca</h2>
+                <p class="text-muted">Tu parcela se entrega con acometidas a pie de lote para garantizar una construcción limpia y habitabilidad inmediata.</p>
+            </div>
+
+            <div class="row gy-4">
+                <div class="col-md-4">
+                    <div class="feature-card p-4 text-center">
+                        <div class="icon-box mx-auto">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <h5 class="fw-bold text-navy mb-2">Pozo Profundo Propio</h5>
+                        <p class="text-muted small mb-0">Sistema de extracción subterránea industrial con bomba sumergible e hídrica dedicada solo para el urbanismo.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card p-4 text-center">
+                        <div class="icon-box mx-auto">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h5 class="fw-bold text-navy mb-2">Electrificación Dedicada</h5>
+                        <p class="text-muted small mb-0">Red de cableado con banco de transformadores propio y postes de alumbrado público LED en todas las vías internas.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card p-4 text-center">
+                        <div class="icon-box mx-auto">
+                            <i class="fa-solid fa-road"></i>
+                        </div>
+                        <h5 class="fw-bold text-navy mb-2">Vialidad Interna</h5>
+                        <p class="text-muted small mb-0">Calles compactadas con brocales de concreto diseñadas para tránsito vehicular pesado durante fases de construcción.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card p-4 text-center">
+                        <div class="icon-box mx-auto">
+                            <i class="fa-solid fa-cloud-showers-water"></i>
+                        </div>
+                        <h5 class="fw-bold text-navy mb-2">Drenaje Pluvial</h5>
+                        <p class="text-muted small mb-0">Canalización de aguas de lluvia calculada para soportar los eventos pluviales de los llanos sin estancamiento.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card p-4 text-center">
+                        <div class="icon-box mx-auto">
+                            <i class="fa-solid fa-shield-cat"></i>
+                        </div>
+                        <h5 class="fw-bold text-navy mb-2">Garita & Control de Acceso</h5>
+                        <p class="text-muted small mb-0">Entrada privada con cerramiento perimetral y portón de vigilancia para la seguridad de tu familia.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card p-4 text-center">
+                        <div class="icon-box mx-auto">
+                            <i class="fa-solid fa-wifi"></i>
+                        </div>
+                        <h5 class="fw-bold text-navy mb-2">Pre-instalación de Internet</h5>
+                        <p class="text-muted small mb-0">Canalización para tendido de fibra óptica y conectividad de alta velocidad disponible en el sector.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: SIMULADOR DE FINANCIAMIENTO -->
+    <section id="financiamiento" class="py-5 bg-pastel-blue-light">
+        <div class="container py-4">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-5">
+                    <span class="badge badge-soft-blue mb-2">Calculadora en Tiempo Real</span>
+                    <h2 class="display-6 fw-bold text-navy mb-3">Simula tu Plan de Pagos en La Caramuca</h2>
+                    <p class="text-muted mb-4">
+                        Elige los metros cuadrados de tu parcela, el porcentaje inicial de enganche y el tiempo de pago para calcular tu presupuesto estimado.
+                    </p>
+
+                    <div class="bg-white p-4 rounded-4 shadow-sm mb-3">
+                        <h6 class="fw-bold text-navy mb-2"><i class="fa-solid fa-wallet text-primary-blue me-2"></i>Opciones de Pago Aceptadas:</h6>
+                        <ul class="list-unstyled text-muted small mb-0 d-flex flex-wrap gap-2">
+                            <span class="badge bg-gray-100 text-dark border"><i class="fa-solid fa-bank me-1 text-primary"></i>Zelle / Transf. SWIFT</span>
+                            <span class="badge bg-gray-100 text-dark border"><i class="fa-brands fa-bitcoin me-1 text-warning"></i>Cripto / USDT (Binance)</span>
+                            <span class="badge bg-gray-100 text-dark border"><i class="fa-solid fa-money-bill-1 me-1 text-success"></i>Efectivo en Oficina Barinas</span>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-lg rounded-4 p-4">
+                        <div class="card-body">
+                            <!-- Metraje selection -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-navy d-flex justify-content-between">
+                                    <span>Superficie del Terreno:</span>
+                                    <span class="text-primary-blue fw-bold fs-5" id="calcAreaVal">200 m²</span>
+                                </label>
+                                <input type="range" class="form-range" min="200" max="600" step="50" id="calcArea" value="200" oninput="updateCalculator()">
+                                <div class="d-flex justify-content-between text-muted fs-7">
+                                    <span>200 m²</span>
+                                    <span>350 m²</span>
+                                    <span>500 m²+</span>
+                                </div>
+                            </div>
+
+                            <!-- Initial % -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-navy d-flex justify-content-between">
+                                    <span>Porcentaje de Pago Inicial:</span>
+                                    <span class="text-primary-blue fw-bold fs-5" id="calcInitVal">20%</span>
+                                </label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="calcInit" id="init20" value="20" checked onclick="updateCalculator()">
+                                    <label class="btn btn-outline-primary" for="init20">20% Inicial</label>
+
+                                    <input type="radio" class="btn-check" name="calcInit" id="init30" value="30" onclick="updateCalculator()">
+                                    <label class="btn btn-outline-primary" for="init30">30% Inicial</label>
+
+                                    <input type="radio" class="btn-check" name="calcInit" id="init50" value="50" onclick="updateCalculator()">
+                                    <label class="btn btn-outline-primary" for="init50">50% Inicial</label>
+                                </div>
+                            </div>
+
+                            <!-- Months -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-navy">Plazo de Financiamiento:</label>
+                                <select class="form-select form-select-lg fs-6" id="calcMonths" onchange="updateCalculator()">
+                                    <option value="12">12 Meses (1 Año)</option>
+                                    <option value="18" selected>18 Meses</option>
+                                    <option value="24">24 Meses (2 Años)</option>
+                                </select>
+                            </div>
+
+                            <!-- Results box -->
+                            <div class="bg-pastel-blue-subtle p-4 rounded-4 text-center mb-4 border border-info border-opacity-25">
+                                <div class="row gy-3">
+                                    <div class="col-6 col-md-4">
+                                        <small class="text-muted d-block fw-semibold">Valor Total Est.:</small>
+                                        <span class="h4 fw-extrabold text-navy" id="calcTotalPrice">$6,000</span>
+                                    </div>
+                                    <div class="col-6 col-md-4">
+                                        <small class="text-muted d-block fw-semibold">Pago Inicial:</small>
+                                        <span class="h4 fw-extrabold text-success" id="calcInitPrice">$1,200</span>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <small class="text-muted d-block fw-semibold">Cuota Mensual:</small>
+                                        <span class="h3 fw-extrabold text-primary-blue" id="calcMonthlyPrice">$266 / mes</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a id="calcWhatsappBtn" href="#" target="_blank" class="btn btn-primary-blue w-100 py-3 fs-6">
+                                <i class="fa-brands fa-whatsapp me-2"></i>Solicitar este Plan de Pago por WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: CERTEZA JURÍDICA Y DIÁSPORA -->
+    <section class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-6">
+                    <span class="badge badge-soft-blue mb-2">Transparencia Total</span>
+                    <h2 class="display-6 fw-bold text-navy mb-3">Garantía Legal y Proceso Notariado</h2>
+                    <p class="text-muted mb-4">Garantizamos una compra segura libre de trabas legales, con documentación revisada y lista para la formalización.</p>
+
+                    <div class="d-flex flex-column gap-3 mb-4">
+                        <div class="d-flex align-items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-success fs-4 mt-1"></i>
+                            <div>
+                                <h6 class="fw-bold text-navy mb-1">Título de Propiedad Registrado</h6>
+                                <p class="text-muted small mb-0">Tradición legal completa y solvencia municipal en el Municipio Barinas.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-success fs-4 mt-1"></i>
+                            <div>
+                                <h6 class="fw-bold text-navy mb-1">Variables Urbanas Aprobadas</h6>
+                                <p class="text-muted small mb-0">Lotes demarcados con linderos exactos y permisos de urbanismo en regla.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-success fs-4 mt-1"></i>
+                            <div>
+                                <h6 class="fw-bold text-navy mb-1">Proceso de Compra Claro</h6>
+                                <p class="text-muted small mb-0">1. Elección de Lote en La Caramuca &rarr; 2. Reserva &rarr; 3. Acuerdo de Financiamiento &rarr; 4. Firma ante Notaría/Registro.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <!-- SECTION 9: ESPECIAL VENEZOLANOS EN EL EXTERIOR -->
+                    <div id="diaspora" class="bg-navy text-white p-4 p-md-5 rounded-4 shadow-lg">
+                        <span class="badge bg-info text-dark fw-bold mb-3">Venezolanos en el Exterior</span>
+                        <h3 class="fw-bold mb-3">Invierte en La Caramuca 100% Remoto</h3>
+                        <p class="text-light opacity-90 small mb-4">
+                            Construye patrimonio familiar directo en Barinas desde cualquier país con total acompañamiento digital.
+                        </p>
+                        <ul class="list-unstyled d-flex flex-column gap-3 small text-light opacity-90 mb-4">
+                            <li><i class="fa-solid fa-passport text-info me-2"></i>Gestión legal mediante poder consular o apoderado local.</li>
+                            <li><i class="fa-solid fa-video text-info me-2"></i>Reportes continuos en video HD y tomas aéreas del terreno.</li>
+                            <li><i class="fa-solid fa-shield-halved text-info me-2"></i>Pagos directos en divisas mediante Zelle, SWIFT o USDT.</li>
+                        </ul>
+                        <a href="https://wa.me/584149722032?text=Hola,%20resido%20en%20el%20exterior%20y%20quiero%20informacion%20para%20comprar%20un%20terreno%20en%20La%20Caramuca" target="_blank" class="btn btn-info rounded-pill fw-bold w-100 py-3">
+                            <i class="fa-brands fa-whatsapp me-2"></i>Asesoría para Compradores en el Exterior
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: PREGUNTAS FRECUENTES -->
+    <section class="py-5 bg-gray-50 border-top">
+        <div class="container py-4">
+            <div class="text-center max-w-3xl mx-auto mb-5">
+                <span class="badge badge-soft-blue mb-2">Preguntas Frecuentes</span>
+                <h2 class="display-6 fw-bold text-navy">Resuelve tus Dudas sobre La Caramuca</h2>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion accordion-flush rounded-4 shadow-sm bg-white p-3" id="faqAccordion">
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold text-navy" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    ¿Dónde se encuentra exactamente ubicado el proyecto?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    El desarrollo se encuentra ubicado en el sector <strong>La Caramuca</strong>, Municipio Barinas, estado Barinas. Posee acceso directo desde el eje vial de la Troncal 5, a aproximadamente 10 a 12 minutos de Alto Barinas y el C.C. CIMA.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold text-navy" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    ¿Puedo comenzar a cercar o construir al dar la inicial?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    ¡Sí! Tras suscribir la opción a compra y efectuar el pago inicial acordado, se otorga la posesión efectiva del lote para delimitación, nivelación y labores de construcción.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border-bottom">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold text-navy" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    ¿Cómo se garantiza el agua potable en La Caramuca?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    El urbanismo integra un <strong>pozo profundo de agua propio</strong> con bomba sumergible e infraestructura de almacenamiento exclusivo, garantizando servicio continuo independiente del sistema público municipal.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold text-navy" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    ¿Los planos de las casas vienen incluidos?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    Sí, con la reserva y adquisición de la parcela te entregamos los planos de permisos y propuestas conceptuales del modelo de vivienda que elijas (Sabana, Palma o Orinoco).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 11: FOOTER Y CONTACTO -->
+    <footer class="bg-navy text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row gy-4 mb-5 border-bottom border-secondary border-opacity-25 pb-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="rounded-circle bg-info p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <i class="fa-solid fa-compass-drafting text-navy fs-5"></i>
+                        </div>
+                        <span class="fw-bold fs-4 text-white">PROYECTO MONTEVERDE</span>
+                    </div>
+                    <p class="text-light opacity-75 small mb-3">
+                        Desarrollos inmobiliarios y parcelamientos urbanizados de alta plusvalía en el sector La Caramuca, Estado Barinas, Venezuela.
+                    </p>
+                    <div class="d-flex gap-3 fs-5">
+                        <a href="https://instagram.com/sarcosiahumana" target="_blank" class="text-light opacity-75 hover-opacity-100"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/584149722032" target="_blank" class="text-light opacity-75 hover-opacity-100"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <h6 class="fw-bold text-info mb-3">Oficina & Atencion Barinas</h6>
+                    <ul class="list-unstyled text-light opacity-75 small d-flex flex-column gap-2 mb-0">
+                        <li><i class="fa-solid fa-location-dot me-2 text-info"></i>Sector La Caramuca, Barinas, Estado Barinas, Venezuela.</li>
+                        <li><i class="fa-solid fa-clock me-2 text-info"></i>Lunes a Sábado: 8:00 AM - 5:00 PM</li>
+                        <li><i class="fa-solid fa-phone me-2 text-info"></i>+58 414-9722032</li>
+                        <li><i class="fa-solid fa-at me-2 text-info"></i>Instagram: @sarcosiahumana</li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <h6 class="fw-bold text-info mb-3">Consulta Directa por WhatsApp</h6>
+                    <p class="small text-light opacity-75 mb-2">Envía un mensaje rápido a nuestros asesores en terreno:</p>
+                    <div class="input-group">
+                        <input type="text" id="footerMsg" class="form-control form-control-sm" placeholder="Escribe tu duda sobre los terrenos...">
+                        <button class="btn btn-info btn-sm text-navy fw-bold" type="button" onclick="sendFooterMsg()">Enviar WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center small text-light opacity-50">
+                &copy; 2026 Proyecto Monteverde - Urbanización La Caramuca, Estado Barinas, Venezuela.
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING ACTION BUTTONS -->
+    <div class="floating-container">
+        <a href="https://instagram.com/sarcosiahumana" target="_blank" class="float-btn float-instagram" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+            <span class="float-tooltip">Síguenos @sarcosiahumana</span>
+        </a>
+
+        <a href="https://wa.me/584149722032?text=Hola,%20deseo%20informacion%20de%20los%20terrenos%20en%20La%20Caramuca,%20Barinas" target="_blank" class="float-btn float-whatsapp" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span class="float-tooltip">Chatear con Asesor en La Caramuca</span>
+        </a>
+    </div>
+
+    <!-- LOT DETAILS MODAL -->
+    <div class="modal fade" id="lotModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header bg-navy text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="modalLotTitle">Ficha Técnica de Terreno</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="modalLotBody">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // --- MASTERPLAN LOT DATA (LA CARAMUCA) ---
+        const lotsData = [
+            { id: "LC-01", area: 200, price: 6000, status: "available", type: "Vía Principal La Caramuca" },
+            { id: "LC-02", area: 200, price: 6000, status: "available", type: "Calle Interna" },
+            { id: "LC-03", area: 200, price: 6000, status: "reserved", type: "Calle Interna" },
+            { id: "LC-04", area: 250, price: 7500, status: "available", type: "Frente a Área Verde" },
+            { id: "LC-05", area: 300, price: 9000, status: "available", type: "Esquina Preferencial" },
+            { id: "LC-06", area: 300, price: 9000, status: "sold", type: "Calle Interna" },
+            { id: "LC-07", area: 300, price: 9000, status: "available", type: "Calle Interna" },
+            { id: "LC-08", area: 350, price: 10500, status: "available", type: "Frente a Área Verde" },
+            { id: "LC-09", area: 500, price: 15000, status: "available", type: "Lote Premium Espacioso" },
+            { id: "LC-10", area: 500, price: 15000, status: "reserved", type: "Lote Premium Esquina" },
+            { id: "LC-11", area: 200, price: 6000, status: "available", type: "Calle Interna" },
+            { id: "LC-12", area: 200, price: 6000, status: "sold", type: "Calle Interna" }
+        ];
+
+        function renderLots(filterArea = 'all') {
+            const container = document.getElementById('lotContainer');
+            container.innerHTML = '';
+
+            lotsData.forEach(lot => {
+                if (filterArea !== 'all') {
+                    if (filterArea === '500' && lot.area < 500) return;
+                    if (filterArea !== '500' && lot.area !== parseInt(filterArea)) return;
+                }
+
+                const card = document.createElement('div');
+                card.className = `lot-card ${lot.status}`;
+                
+                let statusLabel = lot.status === 'available' ? 'Disponible' : (lot.status === 'reserved' ? 'Reservado' : 'Vendido');
+                let badgeClass = lot.status === 'available' ? 'bg-status-available' : (lot.status === 'reserved' ? 'bg-status-reserved' : 'bg-status-sold');
+
+                card.innerHTML = `
+                    <div class="fw-bold text-navy fs-6">${lot.id}</div>
+                    <div class="small text-muted fw-medium">${lot.area} m²</div>
+                    <span class="lot-status-badge ${badgeClass}">${statusLabel}</span>
+                `;
+
+                if (lot.status === 'available') {
+                    card.onclick = () => openLotModal(lot);
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        function filterLots(area, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderLots(area);
+        }
+
+        function openLotModal(lot) {
+            const initial = lot.price * 0.20;
+            const monthly = (lot.price - initial) / 18;
+
+            document.getElementById('modalLotTitle').innerText = `Parcela: ${lot.id} (La Caramuca)`;
+            document.getElementById('modalLotBody').innerHTML = `
+                <div class="text-center mb-3">
+                    <span class="badge bg-success px-3 py-2 fs-7 mb-2">Lote Disponible</span>
+                    <h3 class="fw-bold text-navy mb-0">${lot.area} m²</h3>
+                    <small class="text-muted">${lot.type} • Sector La Caramuca</small>
+                </div>
+
+                <div class="bg-gray-50 p-3 rounded-3 mb-3">
+                    <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                        <span class="text-muted small">Precio Total de Lista:</span>
+                        <strong class="text-navy">$${lot.price.toLocaleString()} USD</strong>
+                    </div>
+                    <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                        <span class="text-muted small">Inicial Estimada (20%):</span>
+                        <strong class="text-success">$${initial.toLocaleString()} USD</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted small">Cuota Mensual (18 Meses):</span>
+                        <strong class="text-primary-blue">$${Math.round(monthly)} / mes</strong>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/584149722032?text=Hola,%20me%20interesa%20reservar%20el%20Lote%20${lot.id}%20de%20${lot.area}m2%20en%20La%20Caramuca,%20Barinas" 
+                   target="_blank" class="btn btn-primary-blue w-100 py-3">
+                    <i class="fa-brands fa-whatsapp me-2"></i>Reservar Lote ${lot.id} vía WhatsApp
+                </a>
+            `;
+
+            const modal = new bootstrap.Modal(document.getElementById('lotModal'));
+            modal.show();
+        }
+
+        // --- INTERACTIVE INVESTMENT CALCULATOR LOGIC ---
+        function updateCalculator() {
+            const area = parseInt(document.getElementById('calcArea').value);
+            const initPct = parseInt(document.querySelector('input[name="calcInit"]:checked').value);
+            const months = parseInt(document.getElementById('calcMonths').value);
+
+            document.getElementById('calcAreaVal').innerText = `${area} m²`;
+            document.getElementById('calcInitVal').innerText = `${initPct}%`;
+
+            const pricePerM2 = 30; // Approx baseline rate ($30/m2)
+            const totalPrice = area * pricePerM2;
+            const initPrice = totalPrice * (initPct / 100);
+            const remaining = totalPrice - initPrice;
+            const monthly = remaining / months;
+
+            document.getElementById('calcTotalPrice').innerText = `$${totalPrice.toLocaleString()}`;
+            document.getElementById('calcInitPrice').innerText = `$${initPrice.toLocaleString()}`;
+            document.getElementById('calcMonthlyPrice').innerText = `$${Math.round(monthly)} / mes`;
+
+            const whatsappMsg = `Hola,%20calcule%20en%20la%20web%20un%20terreno%20de%20${area}m2%20en%20La%20Caramuca%20con%20inicial%20de%20$${initPrice}%20y%20cuotas%20de%20$${Math.round(monthly)}/mes.%20Deseo%20mas%20informacion.`;
+            document.getElementById('calcWhatsappBtn').href = `https://wa.me/584149722032?text=${whatsappMsg}`;
+        }
+
+        // --- FORM SUBMISSION HANDLERS ---
+        function handleFormSubmit(e, formName) {
+            e.preventDefault();
+            const name = document.getElementById('heroName').value;
+            const phone = document.getElementById('heroPhone').value;
+            const loc = document.getElementById('heroLocation').value;
+
+            const msg = `Hola,%20mi%20nombre%20es%20${encodeURIComponent(name)}.%20Mi%20telefono%20es%20${encodeURIComponent(phone)}.%20Ubicacion:%20${encodeURIComponent(loc)}.%20Deseo%20el%20dossier%20de%20terrenos%20en%20La%20Caramuca,%20Barinas.`;
+            window.open(`https://wa.me/584149722032?text=${msg}`, '_blank');
+        }
+
+        function sendFooterMsg() {
+            const text = document.getElementById('footerMsg').value;
+            if(!text) return;
+            const msg = `Hola,%20consulta%20desde%20la%20web%20sobre%20La%20Caramuca:%20${encodeURIComponent(text)}`;
+            window.open(`https://wa.me/584149722032?text=${msg}`, '_blank');
+        }
+
+        window.onload = function() {
+            renderLots('all');
+            updateCalculator();
+        };
+    </script>
+</body>
+</html>
